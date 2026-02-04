@@ -447,7 +447,7 @@ function getDashboardStats(bulan, tahun) {
     if (!isFiltering) return data;
     const filterBulanNama = namaBulan[parseInt(bulan, 10)];
     const targetPeriode = `${filterBulanNama} ${tahun}`;
-    return data.filter(row => (row['PERIODE TAGIHAN'] || '').trim() === targetPeriode);
+    return data.filter(row => String(row['PERIODE TAGIHAN'] || '').trim() === targetPeriode);
   };
 
   const lunasFiltered = filterByPeriode(lunasData);
